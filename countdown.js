@@ -48,7 +48,6 @@ if (slides.length > 1) setInterval(changeBackgroundSlide, 5000);
  * 3. INICIALIZACIÓN (MÚSICA Y SWIPER)
  ***********************************************************/
 window.onload = function () {
-    // Inicializar Swiper si existe
     if (document.querySelector('.mySwiper')) {
         new Swiper('.mySwiper', {
             loop: true,
@@ -59,7 +58,6 @@ window.onload = function () {
         });
     }
 
-    // LÓGICA DE MÚSICA (Asegúrate que los IDs coincidan en tu HTML)
     const modal = document.getElementById('welcome-modal');
     const music = document.getElementById('bg-music');
     const btnMusic = document.getElementById('btn-with-music');
@@ -68,21 +66,33 @@ window.onload = function () {
     const musicIcon = document.getElementById('music-icon');
 
     if (modal && music) {
-        btnMusic.onclick = () => { music.play(); modal.style.display = 'none'; };
-        btnNoMusic.onclick = () => { modal.style.display = 'none'; };
-        
-        musicToggle.onclick = () => {
-            if (music.paused) {
-                music.play();
-                musicIcon.textContent = '🔊';
-            } else {
-                music.pause();
-                musicIcon.textContent = '🔇';
-            }
+        // Opción con música
+        btnMusic.onclick = () => { 
+            music.play(); 
+            modal.style.display = 'none'; 
         };
+
+        // Opción SIN música (CORREGIDO)
+        btnNoMusic.onclick = () => { 
+            music.pause(); 
+            music.currentTime = 0; 
+            if(musicIcon) musicIcon.textContent = '🔇';
+            modal.style.display = 'none'; 
+        };
+        
+        if(musicToggle) {
+            musicToggle.onclick = () => {
+                if (music.paused) {
+                    music.play();
+                    musicIcon.textContent = '🔊';
+                } else {
+                    music.pause();
+                    musicIcon.textContent = '🔇';
+                }
+            };
+        }
     }
 };
-
 /***********************************************************
  * 4. FUNCIONES DE MAPA
  ***********************************************************/

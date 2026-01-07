@@ -370,15 +370,51 @@ h4 {
     margin-bottom: 5px;
 }
 
-@media (max-width: 768px) {
-    .countdown-item .number {
-        width: 60px;
-        height: 60px;
-        font-size: 1.5rem;
+@media screen and (max-width: 480px) {
+    
+    /* 1. Achicamos el número principal (ej: el 38) */
+    .countdown-item #days, 
+    .countdown-item #hours, 
+    .countdown-item #minutes, 
+    .countdown-item #seconds {
+        font-size: 22px !important; /* Ajusta este número si lo quieres aún más chico */
+        line-height: 1 !important;
+        margin: 0 !important;
     }
 
-    .countdown-grid {
-        gap: 15px;
+    /* 2. Achicamos el texto de abajo (DÍAS, HORAS, etc.) */
+    .countdown-item span {
+        font-size: 9px !important;
+        text-transform: uppercase;
+        display: block;
+    }
+
+    /* 3. Achicamos los círculos para que no se encimen con las flores */
+    .countdown-item {
+        width: 55px !important; 
+        min-width: 55px !important;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+.countdown-label{ margin-top: 5rem;}
+    /* 4. Ajuste para el contenedor de los 4 círculos */
+    .countdown-container {
+        gap: 5px !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .bank-details p {
+        font-size: 13px !important;
+    }
+    .bank-details span {
+        font-size: 12px !important;
+        word-break: break-all; /* Esto evita que el CBU se salga del cuadro */
     }
 }
 
