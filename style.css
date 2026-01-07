@@ -1,0 +1,1582 @@
+/* =========================================
+   RESET Y VARIABLES GLOBALES
+   ========================================= */
+:root {
+    --color-primary: #8a7a60;
+    --color-secondary: #b5a48b;
+    --color-accent: #a8b3a3;
+    --color-light: #f8f5f1;
+    --color-dark: #4a4a4a;
+    --color-text: #555;
+    --color-white: #ffffff;
+    --font-title: 'Playfair Display', serif;
+    --font-script: 'Dancing Script', cursive;
+    --font-body: 'Lato', sans-serif;
+    --shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    --shadow-heavy: 0 10px 30px rgba(0, 0, 0, 0.15);
+    --radius: 8px;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    line-height: 1.6;
+    background-color: var(--color-white);
+    overflow-x: hidden;
+    width: 100%;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    text-decoration: none !important;
+    /* Quita el subrayado */
+    color: inherit !important;
+    /* Hace que el enlace tome el color del texto que lo rodea */
+}
+
+/* Si quieres que al pasar el mouse no cambie a azul */
+a:hover {
+    text-decoration: none !important;
+    color: inherit !important;
+}
+
+/* =========================================
+   TIPOGRAFÍA Y BOTONES
+   ========================================= */
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-title);
+    font-weight: 700;
+    color: var(--color-dark);
+    line-height: 1.2;
+}
+
+.section-title {
+    font-size: 2.8rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    color: var(--color-primary);
+    font-family: var(--font-script);
+}
+
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 3.2rem;
+    }
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--color-secondary);
+    margin-bottom: 3rem;
+    font-size: 1.1rem;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition);
+    font-family: var(--font-body);
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.btn-primary:hover {
+    background-color: #7a6b53;
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+.btn-secondary {
+    background-color: var(--color-accent);
+    color: var(--color-white);
+}
+
+.btn-secondary:hover {
+    background-color: #95a08e;
+    transform: translateY(-3px);
+}
+
+.btn-rsvp {
+    background-color: var(--color-accent);
+    color: white;
+    padding: 14px 35px;
+    margin-top: 16px;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--color-white);
+    border: 2px solid var(--color-white);
+}
+
+.btn-outline:hover {
+    background: var(--color-white);
+    color: var(--color-primary);
+}
+
+/* =========================================
+   HERO SECTION (PORTADA) - CORREGIDO
+   ========================================= */
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Cambiamos esto para repartir el espacio entre nombres y reloj */
+    justify-content: space-between;
+    position: relative;
+    text-align: center;
+    /* Damos un margen arriba para que los nombres respiren */
+    padding: 60px 20px 0 20px;
+    overflow: visible !important;
+}
+
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    /* Fondo al fondo */
+}
+
+.bg-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+.bg-slide.active {
+    opacity: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 900px;
+    /* Flex interno para separar la fecha de los nombres y del reloj */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-grow: 1;
+}
+
+.date-display {
+    font-size: 1.1rem;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+    color: #ffffff;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.6);
+}
+
+.couple-name {
+    font-size: 5rem;
+    font-family: var(--font-script);
+    color: #ffffff !important;
+    margin: 10px 0;
+    text-shadow: 2px 2px 12px rgba(0, 0, 0, 0.5);
+    line-height: 1.2;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    letter-spacing: 5px;
+    margin-bottom: 30px;
+    color: #ffffff;
+    text-transform: uppercase;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* --- AJUSTES MÓVIL --- */
+@media (max-width: 768px) {
+    .hero-section {
+        padding-top: 8vh;
+    }
+
+    .couple-name {
+        font-size: 3.5rem !important;
+    }
+
+    .date-display {
+        font-size: 0.9rem;
+        letter-spacing: 2px;
+    }
+
+    .subtitle {
+        font-size: 0.9rem;
+        letter-spacing: 3px;
+        margin-bottom: 20px;
+    }
+}
+
+/* COUNTDOWN - FIXED & CENTERED */
+.countdown-wrapper {
+    background: url('img/circuloHojas.png') no-repeat center center !important;
+    background-size: contain !important;
+    width: 100% !important;
+    max-width: 500px !important;
+    height: 500px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    /* El margen negativo inferior es lo que lo baja a la otra sección */
+    margin-top: auto !important;
+    margin-bottom: -250px !important;
+
+    position: relative !important;
+    z-index: 100;
+    padding-bottom: 40px !important;
+}
+
+/* Color Marrón para el texto y corazón */
+.countdown-label,
+.heart-marron {
+    color: #b1967c !important;
+    font-weight: 800;
+}
+
+.heart-marron {
+    font-size: 2.5rem;
+    margin-top: 5px;
+}
+
+.heart-marron {
+    display: inline-block;
+    /* Importante para que la transformación funcione */
+    animation: latido 1.2s infinite;
+    /* Nombre, duración y que sea infinito */
+    color: #8e765e;
+    /* Tu color marrón */
+}
+
+@keyframes latido {
+    0% {
+        transform: scale(1);
+    }
+
+    15% {
+        transform: scale(1.25);
+        /* Se agranda un poco */
+    }
+
+    30% {
+        transform: scale(1);
+        /* Vuelve al tamaño original */
+    }
+
+    45% {
+        transform: scale(1.15);
+        /* Segundo latido más pequeño (efecto real) */
+    }
+
+    60% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.countdown-label {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-top: 3rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.countdown-grid {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    /* Espacio pequeño entre círculos */
+    margin: 10px 0;
+}
+
+.countdown-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.countdown-item .number {
+    background-color: transparent;
+    /* Fondo transparente */
+    color: #a38b75;
+    /* Color café suave de la imagen */
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    font-weight: 400;
+    font-family: var(--font-body);
+    border: 1px solid rgba(163, 139, 117, 0.3);
+    /* Círculo sutil */
+    margin-bottom: 5px;
+}
+
+@media (max-width: 768px) {
+    .countdown-item .number {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+    }
+
+    .countdown-grid {
+        gap: 15px;
+    }
+}
+
+.countdown-item .label {
+    font-size: 0.6rem;
+    color: #a38b75;
+    /* Mismo color que los números */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.heart-emoji {
+    font-size: 2rem;
+    margin-top: 15px;
+    animation: heartbeat 1.5s infinite ease-in-out;
+}
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* Olas decorativas */
+.waves-container {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    line-height: 0;
+    z-index: 5;
+}
+
+.waves {
+    width: 100%;
+    height: 15vh;
+    min-height: 100px;
+}
+
+.parallax>use {
+    animation: move-forever 25s cubic-bezier(.55, .5, .45, .5) infinite;
+}
+
+@keyframes move-forever {
+    0% {
+        transform: translate3d(-90px, 0, 0);
+    }
+
+    100% {
+        transform: translate3d(85px, 0, 0);
+    }
+}
+
+/* =========================================
+   SECCIÓN NUESTRA HISTORIA / CARRUSEL
+   ========================================= */
+
+#imgHistorio {
+    width: 150px;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+.story-header-container {
+    width: 100%;
+    max-width: 900px;
+    margin-top: 15rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.section-story {
+    width: 100%;
+    padding: 80px 0 0 0;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+.love-quote {
+    font-size: 1.5rem;
+    color: #8e765e;
+    /* Color marrón suave */
+    font-style: italic;
+    max-width: 650px;
+    margin: 20px auto 40px;
+    padding: 0 50px;
+    position: relative;
+    line-height: 1.6;
+    border: none;
+    /* Quitamos bordes por defecto */
+}
+
+/* Swiper Carrusel - Para ver 3 fotos a la vez en PC */
+.mySwiper {
+    width: 100%;
+    max-width: 100% !important;
+    /* Ahora ocupa todo el ancho de la pantalla */
+    margin: 0;
+    padding: 0;
+}
+
+.swiper-slide {
+    padding: 0 !important;
+    /* Quitamos espacios entre fotos */
+}
+
+.swiper-slide img {
+    width: 100%;
+    height: 450px;
+    /* Ajusta la altura a tu gusto */
+    object-fit: cover;
+    border-radius: 0;
+    /* Si quieres que se vean pegadas sin bordes curvos */
+    box-shadow: none;
+    /* Quitamos la sombra para un look más limpio */
+}
+
+/* Opcional: Si quieres que las comillas sigan centradas pero el carrusel sea ancho */
+.section-story .container {
+    max-width: 100% !important;
+    padding: 0;
+}
+
+.section-header {
+    max-width: 1200px;
+    /* El texto de arriba sí se mantiene centrado */
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 20px;
+}
+
+/* =========================================
+   SECCIÓN EVENTOS
+   ========================================= */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: none;
+    /* Se activa con JS */
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    /* Bien arriba */
+}
+
+.modal-content-map {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 600px;
+    position: relative;
+}
+
+.close-button {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 30px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-google-maps {
+    display: block;
+    margin-top: 15px;
+    padding: 10px;
+    background: #333;
+    color: white !important;
+    text-decoration: none;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.section-events {
+    background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), url('img/bg-oliva-6.jpg');
+    background-size: cover;
+    background-position: center;
+    margin-bottom: 5rem;
+}
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 40px;
+    margin-top: 40px;
+}
+
+@media (max-width: 768px) {
+    .events-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
+
+.event-card {
+    background-color: #ffffff98;
+    padding: 60px 40px;
+    max-width: 500px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    border: 1px solid #f0f0f0;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+.event-card::before {
+    content: "";
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    bottom: 15px;
+    border: 1px solid #b1967c;
+    pointer-events: none;
+}
+
+.event-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.card-icon {
+    display: flex;
+    /* Activa el modo flexible */
+    justify-content: center;
+    /* Centra horizontalmente */
+    align-items: center;
+    /* Centra verticalmente */
+    width: 100%;
+    /* Asegura que la caja use el ancho disponible */
+    margin: 0 auto;
+    /* Centra la caja misma si tiene un ancho fijo */
+    padding: 10px;
+    /* Espacio opcional alrededor del icono */
+}
+
+.card-icon img {
+    max-width: 100px;
+    /* Ajusta el tamaño de tus iconos aquí */
+    height: auto;
+    display: block;
+    /* Elimina espacios fantasma debajo de la imagen */
+}
+
+.card-title {
+    font-size: 3.2rem;
+    color: var(--color-primary);
+    font-family: var(--font-script);
+    margin-bottom: 20px;
+}
+
+.card-image {
+    margin: 20px 0;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.card-image img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+}
+
+.card-details {
+    margin: 25px 0;
+}
+
+.detail-label {
+    background-color: var(--color-primary);
+    color: white;
+    display: inline-block;
+    padding: 5px 20px;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    margin: 15px 0 8px;
+    text-transform: uppercase;
+    border-radius: 5px;
+}
+
+.detail-info {
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+.detail-info.address {
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.5;
+    font-weight: normal;
+}
+
+.card-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+/* Dropdown para calendario */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    min-width: 180px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    border-radius: 10px;
+    z-index: 100;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.dropdown-menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    color: var(--color-dark);
+    text-decoration: none;
+    font-size: 0.9rem;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background 0.2s;
+}
+
+.dropdown-menu a:hover {
+    background-color: #f9f9f9;
+}
+
+.dropdown-menu a img {
+    width: 20px;
+    height: 20px;
+}
+
+.dropdown-menu.show {
+    display: block;
+}
+
+/* =========================================
+   SECCIÓN RSVP (CONFIRMACIÓN)
+   ========================================= */
+.section-rsvp {
+    padding: 5rem 0rem;
+    background: linear-gradient(rgba(168, 154, 128, 0.25), rgba(168, 154, 128, 0.25)), url('img/bg-oliva-2.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.rsvp-card {
+    background: var(--color-white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-heavy);
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+@media (min-width: 769px) {
+    .rsvp-card {
+        flex-direction: row;
+    }
+}
+
+.rsvp-image {
+    flex: 1;
+    min-height: 350px;
+}
+
+.rsvp-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.rsvp-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 50px 40px;
+}
+
+.rsvp-icon img {
+    width: 50px;
+    margin-bottom: 15px;
+}
+
+.rsvp-title {
+    font-size: 2.8rem;
+    color: #a38b75;
+    font-family: var(--font-script);
+    margin: 10px 0;
+}
+
+.rsvp-text {
+    color: #666;
+    font-size: 1rem;
+    margin: 15px 0 25px;
+    max-width: 350px;
+    line-height: 1.5;
+}
+
+.divider {
+    width: 80px;
+    height: 1px;
+    background-color: #d4c5b9;
+    margin: 20px 0;
+}
+
+/* =========================================
+   SECCIÓN DRESS CODE - FONDO VERDE
+   ========================================= */
+.section-dresscode {
+    padding: 80px 20px;
+    text-align: center;
+    background-color: #9ab09c;
+}
+
+.titleDressCode {
+    font-family: var(--font-script);
+    font-size: 5rem;
+    color: white;
+}
+
+/* Si prefieres el texto en el marrón de la boda, usa este color: */
+.section-dresscode .section-title,
+.section-dresscode .dresscode-desc {
+    color: white;
+}
+
+.dresscode-icons {
+    padding: 5px;
+}
+
+.dress-icon {
+    width: 70px !important;
+    /* Un poco más grandes al no tener tarjeta */
+    height: auto;
+    display: inline-block;
+}
+
+.dresscode-type {
+    background-color: #b1967c;
+    color: white;
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: white;
+    margin: 15px 0;
+    font-size: 1.2rem;
+}
+
+.dresscode-desc {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Ajuste para que se vea bien en celular */
+@media (max-width: 480px) {
+    .section-dresscode {
+        padding: 60px 20px;
+    }
+
+    .dress-icon {
+        width: 55px !important;
+    }
+}
+
+/* =========================================
+   SECCIÓN REGALOS
+   ========================================= */
+.section-gifts {
+    padding: 3rem;
+    text-align: center;
+    background-image: linear-gradient(rgba(154, 176, 156, 0.4), rgba(154, 176, 156, 0.4)), url(./img/bg33.jpg);
+    background-color: #9ab09c;
+    background-position: 50% 50%;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+}
+
+.gifts-card {
+    background-color: #ffffffda;
+    padding: 60px 40px;
+    /* Espacio interno */
+    max-width: 500px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    /* Necesario para el borde interno */
+
+    /* Borde exterior gris muy clarito o sombra suave */
+    border: 1px solid #f0f0f0;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+/* El marco interno marrón */
+.gifts-card::before {
+    content: "";
+    position: absolute;
+    /* Este es el margen entre el borde exterior y el interior */
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    bottom: 15px;
+
+    /* Borde fino marrón */
+    border: 1px solid #b1967c;
+    pointer-events: none;
+    /* Para que no interfiera con el botón */
+}
+
+.gifts-text {
+    padding: 0px 15px;
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 25px;
+    line-height: 1.6;
+    position: relative;
+    /* Para quedar sobre el marco */
+    z-index: 2;
+}
+
+.btn-gift {
+    position: relative;
+    /* Para quedar sobre el marco */
+    z-index: 2;
+    background-color: #b1967c;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-gift:hover {
+    background-color: #8e765e;
+}
+.pais-container {
+    display: flex;         /* Pone los elementos uno al lado del otro */
+    align-items: center;    /* Centra verticalmente la bandera con el texto */
+    justify-content: center; /* Centra todo el bloque en el medio de la pantalla */
+    gap: 10px;             /* El espacio exacto entre la bandera y la palabra */
+    margin: 10px 0;        /* Espacio arriba y abajo del bloque */
+}
+
+.banderita {
+    width: 25px;           /* Tamaño de la bandera */
+    height: auto;
+    border-radius: 2px;    /* Bordes apenas redondeados para elegancia */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1); /* Sombra suave */
+}
+
+.nombre-pais {
+    font-family: 'Montserrat', sans-serif; /* Tu tipografía principal */
+    font-size: 1rem;
+    font-weight: bold;
+    letter-spacing: 2px;    /* Espaciado de letras para que sea elegante */
+    color: #4a4a4a;         /* Gris oscuro o tu color marrón */
+}
+/* Ajuste móvil */
+@media (max-width: 480px) {
+    .section-gifts {
+        padding: 60px 20px;
+    }
+
+    .gifts-card {
+        padding: 30px 20px;
+    }
+}
+
+/* =========================================
+   SECCIÓN INSTAGRAM
+   ========================================= */
+.section-instagram {
+    background-color: var(--color-white);
+}
+
+.instagram-card {
+    max-width: 550px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.instagram-logo {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.hashtag {
+    font-size: 2rem;
+    color: var(--color-accent);
+    font-weight: bold;
+    margin: 10px 0;
+    display: block;
+}
+
+.instagram-text {
+    color: #666;
+    margin: 15px 0 30px;
+    line-height: 1.5;
+}
+
+.instagram-photo {
+    margin: 30px 0;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    line-height: 0;
+}
+
+.instagram-photo img {
+    width: 100%;
+    height: auto;
+}
+
+.btn-instagram {
+    background-color: var(--color-accent);
+    color: white;
+}
+
+.btn-instagram:hover {
+    background-color: #95a08e;
+}
+
+/* =========================================
+   SECCIÓN FINAL - ESTILO NUDE
+   ========================================= */
+.section-final {
+    background-color: #f9f4f1;
+    /* El color de fondo nude/crema de tu invitación */
+    padding: 100px 20px;
+    text-align: center;
+    width: 100%;
+}
+
+.final-text {
+    font-size: 1.1rem;
+    color: #8e765e;
+    line-height: 1.8;
+    max-width: 800px;
+    margin: 0 auto 50px auto;
+}
+
+.final-names {
+    font-size: 5rem;
+    font-family: var(--font-script);
+    margin: 10px 0;
+    line-height: 1.2;
+}
+
+.final-names span {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    vertical-align: middle;
+}
+
+/* La línea horizontal fina de la imagen */
+.final-divider-line {
+    width: 40%;
+    max-width: 500px;
+    height: 1px;
+    background-color: rgba(177, 150, 124, 0.3);
+    /* Marrón muy suave */
+    margin: 0 auto 40px;
+}
+
+.back-to-top a {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #4a4a4a;
+    text-decoration: none !important;
+    /* Quita el azul y subrayado */
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.back-to-top a:hover {
+    color: #b1967c;
+    letter-spacing: 4px;
+    /* Efecto sutil al pasar el mouse */
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .final-names {
+        font-size: 3.2rem;
+    }
+
+    .final-text {
+        font-size: 1rem;
+        padding: 0 10px;
+    }
+
+    .final-divider-line {
+        width: 70%;
+    }
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+.footer {
+    background-color: #faf2f3;
+    text-align: center;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 50px;
+    padding: 70px 20px;
+}
+
+@media (min-width: 768px) {
+    .footer-content {
+        grid-template-columns: 2fr 1fr;
+        text-align: left;
+    }
+
+    .footer-links {
+        text-align: right;
+    }
+}
+
+.closing-text {
+    color: #888;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.couple-signature {
+    font-family: var(--font-script);
+    font-size: 3rem;
+    color: var(--color-accent);
+    font-style: italic;
+}
+
+.footer-title {
+    font-size: 1.8rem;
+    color: var(--color-primary);
+    margin-bottom: 25px;
+    font-style: italic;
+}
+
+.footer-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-nav a {
+    color: #666;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+@media (min-width: 768px) {
+    .footer-nav a {
+        justify-content: flex-end;
+    }
+}
+
+.footer-nav a:hover {
+    color: var(--color-primary);
+}
+
+.footer-copyright {
+    background-color: var(--color-accent);
+    color: white;
+    padding: 25px;
+    font-size: 0.9rem;
+}
+
+/* =========================================
+   SECCIÓN INSTAGRAM
+   ========================================= */
+.section-instagram {
+    padding: 80px 0;
+    text-align: center;
+    background-color: #ffffff;
+    /* Imagen de fondo de hojas laterales como en la referencia */
+    background-image: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.8)), url(./img/bg-olivia-7.jpg);
+    background-position: 50% 50%;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+}
+
+.instagram-icon {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.hashtag {
+    background-color: #b1967c;
+    color: white;
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.instagram-desc {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+.instagram-photo-frame {
+    max-width: 500px;
+    margin: 0 auto 30px auto;
+    border: 10px solid #fff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.insta-main-img {
+    width: 100%;
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .section-instagram {
+        background-image: none;
+        /* Quitamos hojas en móvil para que no tapen texto */
+        padding: 40px 20px;
+    }
+}
+
+/* =========================================
+   MODALES
+   ========================================= */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 15px;
+    padding: 35px;
+    max-width: 500px;
+    width: 100%;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 30px;
+    cursor: pointer;
+    color: #aaa;
+}
+
+/* =========================================
+   UTILIDADES Y FIX MOBILE
+   ========================================= */
+/* Eliminar scroll horizontal en móvil */
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* Asegurar que todo esté centrado en móvil */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 15px;
+    }
+
+
+    .hero-content,
+    .section-header,
+    .event-card,
+    .rsvp-content,
+    .dresscode-header,
+    .gifts-card,
+    .instagram-card {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card-actions .btn {
+        width: 100%;
+        max-width: 250px;
+    }
+}
+
+/* === FIX DEFINITIVO CONTADOR === */
+.countdown-container {
+    width: 100% !important;
+    text-align: center !important;
+    margin: 20px auto 40px auto !important;
+}
+
+.small-title {
+    font-size: 0.9rem !important;
+    color: white !important;
+    letter-spacing: 2px !important;
+    text-transform: uppercase !important;
+    margin-bottom: 15px !important;
+    opacity: 0.9 !important;
+    font-family: 'Lato', sans-serif !important;
+    display: block !important;
+}
+
+/* ESTA LÍNEA ES LA CLAVE: FLEX EN VEZ DE GRID */
+.countdown-timer {
+    display: flex !important;
+    justify-content: center !important;
+    gap: 20px !important;
+    margin: 0 auto !important;
+    max-width: 400px !important;
+    flex-wrap: wrap !important;
+}
+
+.time-block {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+}
+
+.time-block span {
+    font-size: 2.5rem !important;
+    font-weight: bold !important;
+    color: white !important;
+    font-family: 'Playfair Display', serif !important;
+    margin-bottom: 5px !important;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3) !important;
+    display: block !important;
+}
+
+.time-block p {
+    font-size: 0.7rem !important;
+    color: white !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1.5px !important;
+    opacity: 0.9 !important;
+    font-family: 'Lato', sans-serif !important;
+    margin: 0 !important;
+    display: block !important;
+}
+
+/* Si no funciona, prueba con esto EXTREMO */
+.countdown-timer {
+    display: flex !important;
+    flex-direction: row !important;
+}
+
+.time-block {
+    float: left !important;
+    margin: 0 10px !important;
+}
+
+
+
+/* Estilo del Fondo del Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.modal-content {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.modal-decoration img {
+    width: 100px;
+    margin-bottom: 20px;
+}
+
+.modal-content h2 {
+    font-family: 'Playfair Display', serif;
+    color: #b1967c;
+    margin-bottom: 20px;
+}
+
+.btn-modal {
+    background-color: #9db09e;
+    /* Verde oliva suave como tu imagen */
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 10px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 2px solid #9db09e;
+    color: #9db09e;
+}
+
+/* Botón de Música Flotante */
+.music-control {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+#music-toggle {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+}
+
+/* Contenedor específico para el modal de regalos */
+.modal-content-gift {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    max-width: 450px;
+    width: 90%;
+    position: relative;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.gift-icon {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.gift-title {
+    text-transform: uppercase;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.gift-divider {
+    width: 80%;
+    height: 1px;
+    background: #000;
+    margin: 10px auto;
+}
+
+.gift-text {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.btn-send-money {
+background-color: var(--color-accent);
+    color: white;
+    padding: 14px 35px;
+    margin-top: 16px;
+}
+
+.bank-details {
+    text-align: left;
+    display: inline-block;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: #444;
+}
+
+.bank-details span {
+    font-weight: bold;
+    color: #000;
+}
+
+.btn-close-gift {
+    margin-top: 30px;
+    background: white;
+    border: 1px solid #ccc;
+    padding: 10px 40px;
+    cursor: pointer;
+    letter-spacing: 2px;
+    width: 100%;
+}
+
+
+/* Estilo para los valores que se van a copiar (los hace resaltar) */
+.copy-value {
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+/* El botón de copiado */
+.btn-copy {
+    background-color: #b1967c !important; /* Tu marrón */
+    color: white !important;
+    border: none !important;
+    padding: 10px 20px !important;
+    border-radius: 5px !important;
+    font-weight: bold !important;
+    cursor: pointer;
+    width: 80%;
+    margin: 5px auto;
+    display: block;
+    transition: transform 0.2s;
+}
+
+.btn-copy:active {
+    transform: scale(0.95);
+}
+
+.bank-details {
+    margin-bottom: 15px;
+}

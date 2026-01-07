@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Boda - Magno & Marilyn</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 fill=%22%23b1967c%22>❤</text></svg>">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header id="inicio" class="hero-section">
+        <div class="hero-background">
+            <div class="bg-slide active" style="background-image: url('img/fondo-1.jpg');"></div>
+            <div class="bg-slide" style="background-image: url('img/fondo-2.jpg');"></div>
+            <div class="bg-slide" style="background-image: url('img/fondo-3.jpg');"></div>
+            <div class="bg-slide" style="background-image: url('img/fondo-4.jpg');"></div>
+        </div>
+
+        <div class="hero-content">
+            <p class="date-display">14 • 02 • 2026</p>
+            <h1 class="couple-name">Marilyn & Magno</h1>
+            <p class="subtitle">¡NOS CASAMOS!</p>
+
+            <div class="countdown-wrapper">
+                <p class="countdown-label">FALTAN</p>
+                <div id="countdown" class="countdown-grid">
+                    <div class="countdown-item">
+                        <span class="number" id="days">00</span>
+                        <span class="label">DÍAS</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="number" id="hours">00</span>
+                        <span class="label">HORAS</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="number" id="minutes">00</span>
+                        <span class="label">MIN</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="number" id="seconds">00</span>
+                        <span class="label">SEG</span>
+                    </div>
+                </div>
+                <div class="heart-container">
+                    <span class="heart-marron">❤</span>
+                </div>
+            </div>
+        </div>
+        <div class="waves-container">
+            <svg class="waves" xmlns="http://www.w3.org/2000/svg" viewBox="0 24 150 28" preserveAspectRatio="none">
+                <defs>
+                    <path id="gentle-wave"
+                        d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+                </defs>
+                <g class="parallax">
+                    <use xlink:href="#gentle-wave" x="48" y="0" fill="rgba(255,255,255,0.7)" />
+                    <use xlink:href="#gentle-wave" x="48" y="3" fill="rgba(255,255,255,0.5)" />
+                    <use xlink:href="#gentle-wave" x="48" y="7" fill="#fff" />
+                </g>
+            </svg>
+        </div>
+    </header>
+
+    <main>
+        <section id="historia" class="section-story">
+            <div class="story-header-container">
+                <div class="floral-divider">
+                    <img id="imgHistorio" src="img/garden-3.png" alt="Decoración floral">
+                </div>
+                <h2 class="section-title">Nuestra Historia</h2>
+                <blockquote class="love-quote">
+                    "Que este amor bendecido por Dios crezca con paciencia, esperanza y compromiso."
+                </blockquote>
+            </div>
+
+            <div class="swiper mySwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><img src="img/imgCarrusel01.jpg" alt="Foto 1"></div>
+                    <div class="swiper-slide"><img src="img/imgCarrusel02.jpg" alt="Foto 2"></div>
+                    <div class="swiper-slide"><img src="img/imgCarrusel03.jpg" alt="Foto 3"></div>
+                    <div class="swiper-slide"><img src="img/imgCarrusel04.jpg" alt="Foto 4"></div>
+                    <div class="swiper-slide"><img src="img/imgCarrusel05.jpg" alt="Foto 1"></div>
+                </div>
+                <div class="swiper-button-next" style="color: white;"></div>
+                <div class="swiper-button-prev" style="color: white;"></div>
+            </div>
+            </div>
+        </section>
+
+        <section id="eventos" class="section section-events">
+            <div class="container">
+                <div class="events-grid">
+                    <article class="event-card">
+                        <div class="card-icon"><img src="img/rings-icon.png" alt="Anillos"></div>
+                        <h3 class="card-title">Ceremonia</h3>
+                        <div class="card-image"><img src="img/imagenIglesia.jpg" alt="Iglesia"></div>
+                        <div class="card-details">
+                            <p class="detail-label">DÍA Y HORARIO</p>
+                            <p class="detail-info">14 · 02 · 2026 - 18:00hs</p>
+                            <p class="detail-label">LUGAR</p>
+                            <p class="detail-info address">"Parroquia María Auxiliadora", Padre Fermin Sarmiento 119,
+                                Concepción - Paraguay</p>
+                        </div>
+                        <button class="btn btn-secondary" onclick="openMapModal('iglesia')">¿CÓMO LLEGAR?</button>
+                    </article>
+
+                    <article class="event-card">
+                        <div class="card-icon"><img src="img/copas.png" alt="Copas"></div>
+                        <h3 class="card-title">Celebración</h3>
+                        <div class="card-image"><img src="img/imagenSalon.jpg" alt="Salon"></div>
+                        <div class="card-details">
+                            <p class="detail-label">DÍA Y HORARIO</p>
+                            <p class="detail-info">14 · 02 · 2026 - 20:00hs</p>
+                            <p class="detail-label">LUGAR</p>
+                            <p class="detail-info address">"Salon La Gracia", Av. Pdte. Eligio Ayala, Concepción -
+                                Paraguay</p>
+                        </div>
+                        <button class="btn btn-secondary" onclick="openMapModal('salon')">¿CÓMO LLEGAR?</button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="confirmar" class="section section-rsvp">
+            <div class="container">
+                <div class="rsvp-card">
+                    <div class="rsvp-image"><img src="img/fotoConfirmacion.jpg" alt="Novios"></div>
+                    <div class="rsvp-content">
+                        <div class="card-icon"><img src="img/tarjetaCorazon.png" alt="Instagram"></div>
+                        <h2 class="rsvp-title">Confirmación</h2>
+                        <p>¡Por favor, confírmanos antes del <strong>20/01/2026</strong>!</p>
+                        <button class="btn btn-rsvp" onclick="openRsvpModal()"><a
+                                href="https://forms.gle/dKaphg4g2Xs6rjYq8" target="_blank"> CONFIRMAR ASISTENCIA</a></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="dresscode" class="section section-dresscode">
+            <div class="container">
+                <div class="dresscode-icons">
+                    <img src="img/IconoTraje.png" alt="Traje" class="dress-icon">
+                    <img src="img/IconoVestido.png" alt="Vestido" class="dress-icon">
+                </div>
+
+                <h2 class="titleDressCode">Dress Code</h2>
+                <p class="dresscode-type">FORMAL Y ELEGANTE</p>
+                <p class="dresscode-desc">
+                    Te invitamos a venir de gala para celebrar juntos esta noche especial. <br>
+                    <strong>Por favor no usar blanco.</strong>
+                </p>
+            </div>
+        </section>
+
+        <section id="instagram" class="section section-instagram">
+            <div class="container">
+                <div class="instagram-content">
+                    <div class="card-icon"><img src="img/iconInstagram.png" alt="Instagram"></div>
+                    <h2 class="section-title">Etiquetá tus Fotos</h2>
+                    <p class="hashtag">#MaryyMagno2026</p>
+
+                    <p class="instagram-desc">
+                        ¡Preparate para nuestra boda!<br>
+                        Etiquetanos en Instagram con nuestro hashtag en tus fotos y videos.
+                    </p>
+
+                    <div class="instagram-photo-frame">
+                        <img src="img/fotoInstagram.jpg" alt="Compartí tus fotos" class="insta-main-img">
+                    </div>
+
+                    <a href="https://www.instagram.com/explore/tags/MagnoYMarilyn2026" target="_blank"
+                        class="btn btn-secondary">VER FOTOS</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="regalos" class="section section-gifts">
+            <div class="container">
+                <div class="gifts-container">
+                    </video>
+                    <div class="gifts-card">
+                        <div class="card-icon"><img src="img/regalito.png" alt="Instagram"></div>
+                        <h2 class="section-title">Regalos</h2>
+                        <p class="gifts-text">
+                            Nuestro mejor regalo es que puedas acompañarnos,
+                            pero si lo deseás, podés colaborar con un pequeño regalo.
+                        </p>
+                        <button class="btn btn-secondary" onclick="openGiftModal()">DAR REGALO</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <section id="final" class="section-final">
+        <div class="container">
+            <p class="final-text">
+                Los momentos felices de la vida se tornan geniales si tenemos la suerte de
+                compartirlos con la familia y amigos más queridos, por eso te esperamos
+                para festejar y compartir nuestra felicidad juntos.
+            </p>
+
+            <h2 class="final-names">Marilyn <span>&</span> Magno</h2>
+
+            <div class="final-divider-line"></div>
+
+            <div class="back-to-top">
+                <a href="#inicio">VOLVER ARRIBA</a>
+            </div>
+        </div>
+    </section>
+    <footer class="footer">
+        <div class="footer-copyright">
+            <p>¡Te esperamos! ❤️<br>© 2026 Marilyn & Magno</p>
+        </div>
+    </footer>
+
+    <div id="music-control" class="music-control">
+        <button id="music-toggle">
+            <span id="music-icon">🔊</span>
+        </button>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="./music/musicaFondo.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="welcome-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-decoration">
+                <div class="card-icon"><img src="img/garden-3.png" alt="Decoración"></div>
+            </div>
+            <h2>¡Te damos la bienvenida a nuestra invitación!</h2>
+            <p>Elegimos la música para que te acompañe en este recorrido. ¿Cómo te gustaría ingresar?</p>
+            <div class="modal-buttons">
+                <button id="btn-with-music" class="btn-modal">INGRESAR CON MÚSICA</button>
+                <button id="btn-without-music" class="btn-modal btn-outline">INGRESAR SIN MÚSICA</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="gift-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content-gift">
+            <button class="close-button" onclick="closeGiftModal()">×</button>
+            <div class="gift-section">
+                <div class="pais-container">
+                    <img src="https://flagcdn.com/w40/py.png" class="banderita" alt="Paraguay">
+                    <span class="nombre-pais">PARAGUAY</span>
+                </div>
+                <h3 class="gift-title">NÚMERO DE CELULAR</h3>
+                <div class="gift-divider"></div>
+                <div class="bank-details">
+                    <p>Número: <span id="phone-val">+595976809602</span></p>
+                </div>
+                <button class="btn-copy" onclick="copyData('phone-val', 'btn-ph')">
+                    <span id="btn-ph">COPIAR NÚMERO</span>
+                </button>
+
+                <div class="gift-section" style="margin-top: 30px;">
+                    <div class="pais-container">
+                        <img src="https://flagcdn.com/w40/ar.png" class="banderita" alt="Argentina">
+                        <span class="nombre-pais">ARGENTINA</span>
+                    </div>
+                    <h3 class="gift-title">Datos Bancarios</h3>
+                    <div class="gift-divider"></div>
+                    <div class="bank-details">
+                        <p>Titular: <span>Marilyn Edith Humano</span></p>
+                        <p>Alias: <span>HUMANOMARILYN.BC</span></p>
+                        <p>N° Cuenta: <span id="acc-val">0290013110000596333389</span></p>
+                        <p>Entidad: <span>Banco Ciudad</span></p>
+                    </div>
+                </div>
+                <button class="btn-copy" onclick="copyData('acc-val', 'btn-acc')">
+                    <span id="btn-acc">COPIAR N° DE CUENTA</span>
+                </button>
+                <button class="btn-close-gift" onclick="closeGiftModal()">CERRAR</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="map-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content-map">
+            <button class="close-button" onclick="closeMapModal()">×</button>
+            <div class="map-header">
+                <span class="map-icon">📍</span>
+                <h3 id="modal-map-title">¿Cómo llegar?</h3>
+            </div>
+            <div class="map-container">
+                <iframe id="map-iframe" src="" width="100%" height="350" style="border:0;" allowfullscreen=""
+                    loading="lazy"></iframe>
+            </div>
+            <div class="map-footer">
+                <a id="btn-google-maps" href="" target="_blank" class="btn-google-maps">Ver en la app de Google Maps</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="countdown.js"></script>
+</body>
+
+</html>
